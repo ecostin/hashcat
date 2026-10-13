@@ -134,9 +134,8 @@ static int inner2_loop (hashcat_ctx_t *hashcat_ctx)
   {
     const u64 mask_ks  = mask_ctx->bfs_cnt;
     const u64 dict_cnt = combinator_ctx->combs_cnt;
-    const u64 hw_power = backend_ctx->hardware_power_all;
 
-    if (mask_ks < hw_power)
+    if (mask_ks < dict_cnt)
     {
       combinator_ctx->hybrid2_wordlist_base = true;
       combinator_ctx->combs_mode = COMBINATOR_MODE_BASE_RIGHT;
